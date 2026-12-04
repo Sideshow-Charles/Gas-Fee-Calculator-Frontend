@@ -12,8 +12,8 @@
 }
 
 @theme inline {
+  --font-display: var(--font-anton);
   --font-sans: var(--font-space-grotesk);
-  --font-mono: var(--font-plex-mono);
 }
 
 body {
