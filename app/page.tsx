@@ -23,6 +23,8 @@ export default async function Home() {
 
   return (
     <main className="p-8">
+      <h1 className="text-4xl font-semibold">Feeline</h1>
+      <p className="font-mono text-accent">₦0.85</p>
       <pre>{JSON.stringify(fees, null, 2)}</pre>
     </main>
   )
