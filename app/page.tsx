@@ -1,9 +1,11 @@
+import { cacheLife } from 'next/cache'
 import FeeCalculator, { type Fee } from './components/FeeCalculator'
 
 async function getFees(): Promise<Fee[]> {
-  const res = await fetch(`${process.env.API_URL}/fees`, {
-    next: { revalidate: 60 },
-  })
+  'use cache'
+  cacheLife('minutes')
+
+  const res = await fetch(`${process.env.API_URL}/fees`)
 
   if (!res.ok) {
     throw new Error(`API responded with ${res.status}`)
@@ -42,6 +44,7 @@ export default async function Home() {
         </p>
       </section>
 
+      {/* Calculator */}
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-20">
         <FeeCalculator fees={fees} />
       </main>
