@@ -14,8 +14,15 @@ async function getFees(): Promise<Fee[]> {
   return res.json()
 }
 
+async function getYear() {
+  'use cache'
+  cacheLife('days')
+
+  return new Date().getFullYear()
+}
+
 export default async function Home() {
-  const fees = await getFees()
+  const [fees, year] = await Promise.all([getFees(), getYear()])
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -40,21 +47,21 @@ export default async function Home() {
           Know your fee <span className="text-accent">before you send.</span>
         </h1>
         <p className="mt-5 text-lg text-muted">
-          What it costs to move USDC between wallets on Ethereum, Base and Polygon, in dollars or naira.
+          What it costs to move USDC between wallets on Ethereum, Base, Arbitrum, Optimism and
+          Polygon, in dollars or naira.
         </p>
       </section>
 
-      {/* Calculator */}
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-20">
         <FeeCalculator fees={fees} />
       </main>
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-5xl items-center justify-center gap-4 px-6 py-6 text-sm text-muted">
-          <span>Sideshow Charles</span>
+          <span>&copy; {year} Sideshow Charles</span>
           <a
             href="https://github.com/Sideshow-Charles"
-            aria-label="View source on GitHub"
+            aria-label="Sideshow Charles on GitHub"
             className="transition-colors hover:text-ink"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
