@@ -61,7 +61,7 @@ function Segmented<T extends string>({
 export default function FeeCalculator({ fees }: { fees: Fee[] }) {
   const [amount, setAmount] = useState('100')
   const [display, setDisplay] = useState<DisplayCurrency>('USD')
-  const [recipient, setRecipient] = useState<Recipient>('new') // NEW
+  const [recipient, setRecipient] = useState<Recipient>('new')
 
   const value = Number(amount.replace(/,/g, ''))
   const hasAmount = Number.isFinite(value) && value > 0
@@ -193,12 +193,10 @@ export default function FeeCalculator({ fees }: { fees: Fee[] }) {
             for it.
           </p>
           <p>
-            <p>
-              Gas measured from real USDC transfers on Ethereum (63,066 to a new wallet, 45,528 to an
-              existing one). L2 fees (Base, Arbitrum, Optimism) show execution cost; the Ethereum data
-              cost was measured at ~1% (Base) to ~10% (Optimism) of the total and doesn&apos;t change the
-              ranking. Senders who add a priority tip pay more. Prices refresh every 60 seconds.
-            </p>
+            Gas measured from real USDC transfers on Ethereum (63,066 to a new wallet, 45,528 to an
+            existing one). L2 fees (Base, Arbitrum, Optimism) show execution cost; the Ethereum data
+            cost was measured at ~1% (Base) to ~10% (Optimism) of the total and doesn&apos;t change the
+            ranking. Senders who add a priority tip pay more. Prices refresh every 60 seconds.
           </p>
         </div>
       </div>
