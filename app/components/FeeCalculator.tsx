@@ -48,9 +48,8 @@ function Segmented<T extends string>({
           type="button"
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`rounded-md px-3 py-1.5 font-medium transition-colors ${
-            value === o.value ? 'bg-ink text-surface' : 'text-muted hover:text-ink'
-          }`}
+          className={`rounded-md px-3 py-1.5 font-medium transition-colors ${value === o.value ? 'bg-ink text-surface' : 'text-muted hover:text-ink'
+            }`}
         >
           {o.label}
         </button>
@@ -194,9 +193,12 @@ export default function FeeCalculator({ fees }: { fees: Fee[] }) {
             for it.
           </p>
           <p>
-            Gas measured from real USDC transfers on Ethereum (63,066 to a new wallet, 45,528 to
-            an existing one). L2 fees (Base, Arbitrum, Optimism) exclude the Ethereum data cost.
-            Prices refresh every 60 seconds.
+            <p>
+              Gas measured from real USDC transfers on Ethereum (63,066 to a new wallet, 45,528 to an
+              existing one). L2 fees (Base, Arbitrum, Optimism) show execution cost; the Ethereum data
+              cost was measured at ~1% (Base) to ~10% (Optimism) of the total and doesn&apos;t change the
+              ranking. Senders who add a priority tip pay more. Prices refresh every 60 seconds.
+            </p>
           </p>
         </div>
       </div>
