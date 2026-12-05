@@ -53,7 +53,7 @@ export default async function Home() {
         <div className="mx-auto flex max-w-5xl items-center justify-center gap-4 px-6 py-6 text-sm text-muted">
           <span>Sideshow Charles</span>
           <a
-            href="https://github.com/Sideshow-Charles/Gas-Fee-Calculator-Frontend"
+            href="https://github.com/Sideshow-Charles"
             aria-label="View source on GitHub"
             className="transition-colors hover:text-ink"
           >
