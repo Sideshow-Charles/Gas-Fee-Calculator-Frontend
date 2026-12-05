@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Feeline
 
-## Getting Started
+**Know your fee before you send.** A live comparison of what it costs to send USDC between wallets on Ethereum, Base, Arbitrum, Optimism and Polygon, in dollars or naira.
 
-First, run the development server:
+**Live:** https://feeline.charlesonuoha.xyz
+**API:** https://api.feeline.charlesonuoha.xyz/fees
+
+## What it shows
+
+- The cheapest network right now, and how much you'd save against the most expensive one.
+- The fee on every network, sorted cheapest first.
+- What share of your transfer goes to fees. Network fees are flat, so type a different amount and watch the share change while the fee stays the same.
+- A recipient toggle: sending to a wallet that has never held USDC costs about 40% more.
+- Fees in USD or NGN.
+
+What you send is always USDC. The currency toggle only changes how fees are displayed: you can't send naira on-chain, but most people here think in it.
+
+## How it's built
+
+- **Next.js 16 (App Router).** The page is a Server Component: it fetches from the API on the server, so the API URL never reaches the browser.
+- **Cache Components.** The fetch is wrapped in `'use cache'` with `cacheLife('minutes')`, matching the API's 60-second price cache.
+- **Server/client split.** Data is fetched on the server and passed to one Client Component (`FeeCalculator`) that handles the amount input and the toggles.
+- **Tailwind v4 design tokens** defined in CSS (`@theme`), so components use names like `bg-surface` and `text-accent` instead of hex codes.
+- **Type:** Anton for display, Space Grotesk for UI, with tabular figures so numbers line up.
+
+## Known limitations
+
+- Fees refresh every minute but the page doesn't update itself; reload to see new numbers.
+- USDC only, five EVM networks. See the [API README](#) for how fees are measured and what's next.
+
+## Run locally
+
+Requires Node 22.
+
+```bash
+npm install
+```
+
+Create `.env.local`:
+
+```
+API_URL=https://api.feeline.charlesonuoha.xyz
+```
+
+Then:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Next.js 16, React, TypeScript, Tailwind CSS v4, deployed on Vercel.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by [Charles Onuoha](https://charlesonuoha.xyz)
